@@ -139,3 +139,35 @@ app.register(transactionsRoutes, {
   preHandler: [checkSessionIdExists]
 });
 ```
+
+## 📦 Build, Produção e Deploy
+
+Para transformar seu código TypeScript em uma aplicação pronta para rodar em servidores (como Render, Railway ou VPS), utilizamos um processo de **Build**.
+
+### 1. Ferramenta de Build: `tsup`
+
+Utilizamos o `tsup` (baseado em `esbuild`) por ser um dos bundlers mais rápidos do mercado atual, essencial para um ciclo de feedback rápido.
+
+**Instalação:**
+
+```bash
+npm install tsup -D
+```
+
+**Configuração (package.json):**
+
+```JSON
+"scripts": {
+  "build": "tsup src -d build --external knex"
+}
+```
+
+Dica: Use --external knex para não empacotar o Knex e evitar erros de resolução, e -d define a pasta de saída.
+
+Build de Produção:
+
+```Bash
+npm run build
+```
+
+---
